@@ -25,7 +25,7 @@ export const BlogPost = (props) => {
                         props.index === 0 ? (
                             <div className="ads">
                                 <a 
-                                    href="https://discord.gg/33fASkqC7M" 
+                                    href="https://discord.gg/formatlibrary" 
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     id="discord"
