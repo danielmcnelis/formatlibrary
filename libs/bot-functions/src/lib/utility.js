@@ -3,7 +3,7 @@
 
 //MODULE IMPORTS
 const Canvas = require('canvas')
-import { ActionRowBuilder, EmbedBuilder, AttachmentBuilder, StringSelectMenuBuilder } from 'discord.js'
+import { ActionRowBuilder, EmbedBuilder, AttachmentBuilder, StringSelectMenuBuilder, PermissionsBitField } from 'discord.js'
 import { Op } from 'sequelize'
 import axios from 'axios'
 import { ApiRequests, Artwork, Event, Match, Pairing, Replay, Deck, Alius, Card, Membership, Player, Print, Role, Series, Server, Set, Status, Tournament } from '@fl/models'
@@ -839,7 +839,7 @@ export const isCommunityPartner = (member) => member?._roles.includes('112054079
 export const isModerator = (server, member) => member?._roles.includes(server?.moderatorRoleId) || member?._roles.includes(server?.adminRoleId) || member?._roles.includes(server?.judgeRoleId) || member?.user?.id === '194147938786738176'
 
 //IS SERVER MANAGER?
-export const isServerManager = (member) => member.permissions?.has('MANAGE_SERVER')
+export const isServerManager = (member) => member.permissions?.has(PermissionsBitField.Flags.ManageGuild)
 
 //IS NEW MEMBER?
 export const isNewMember = async (serverId, discordId) => !await Membership.count({ where: { serverId, '$player.discordId$': discordId }, include: Player })
