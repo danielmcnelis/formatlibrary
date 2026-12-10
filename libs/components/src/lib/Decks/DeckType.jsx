@@ -456,7 +456,7 @@ export const DeckType = (props) => {
                             <div className="matchup-box">
                             {
                                 // Object.entries(matchups).filter((m) => m[1].total >= 6).sort((a, b) => (b[1].wins / b[1].total) - (a[1].wins / a[1].total)).map((m) => <Matchup deckType={m[0]} wins={m[1].wins} losses={m[1].losses} total={m[1].total} format={format || summary.formatName}/>)
-                                Object.entries(matchups).sort((a, b) => (b[1].wins / b[1].total) - (a[1].wins / a[1].total)).slice(0, 100).map((m) => <Matchup deckType={m[0]} wins={m[1].wins} losses={m[1].losses} total={m[1].total} format={format || summary.formatName}/>)
+                                Object.entries(matchups).sort((a, b) => b[1].total - a[1].total).slice(0, 50).sort((a, b) => (b[1].wins / b[1].total) - (a[1].wins / a[1].total)).map((m) => <Matchup deckType={m[0]} wins={m[1].wins} losses={m[1].losses} total={m[1].total} format={format || summary.formatName}/>)
                             }
                             </div>
                         </div>
